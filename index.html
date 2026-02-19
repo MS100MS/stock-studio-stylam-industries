@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylam · competitive edge & 2030 price targets</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.2s ease, border-color 0.2s, color 0.1s;
+        }
+
+        /* theme variables */
+        body.light {
+            --bg-page: #f4f7fb;
+            --bg-card: #ffffff;
+            --text-primary: #1e2a3a;
+            --text-secondary: #3e4e5e;
+            --accent-1: #6b8e7a;      /* olive green */
+            --accent-2: #4a6b8c;      /* ocean blue */
+            --accent-3: #b8b9b0;      /* ash grey */
+            --gradient-1: linear-gradient(135deg, #d4ded3, #a8c0b0);
+            --gradient-2: linear-gradient(145deg, #cbd5d0, #9eb1a5);
+            --border-light: #d6dbdf;
+            --chip-bg: #eef2f0;
+            --shadow: 0 8px 20px rgba(0,20,10,0.05);
+            --positive: #2b7a4b;
+            --negative: #b13e3e;
+        }
+
+        body.dark {
+            --bg-page: #1a1f24;
+            --bg-card: #262e36;
+            --text-primary: #f0f3f5;
+            --text-secondary: #cbd2da;
+            --accent-1: #e3b348;      /* warm yellow */
+            --accent-2: #9aa8b5;      /* grey-white */
+            --accent-3: #5f6b77;      /* medium grey */
+            --gradient-1: linear-gradient(145deg, #3a424a, #2a3139);
+            --gradient-2: linear-gradient(135deg, #4f5a65, #3b444e);
+            --border-light: #3e4853;
+            --chip-bg: #323c46;
+            --shadow: 0 10px 20px rgba(0,0,0,0.5);
+            --positive: #9fd9b0;
+            --negative: #f28b82;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .title-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .title-section .cmp {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-1);
+        }
+        .theme-toggle {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 6px 10px;
+            border-radius: 48px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+        .theme-toggle button {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 32px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .theme-toggle button.active {
+            background: var(--gradient-2);
+            color: var(--bg-card);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 22px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            backdrop-filter: blur(2px);
+            transition: transform 0.15s;
+        }
+        .card:hover {
+            transform: scale(1.01);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-1);
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 8px;
+        }
+        .metric-large {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chip {
+            background: var(--chip-bg);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .positive {
+            color: var(--positive);
+            font-weight: 600;
+        }
+        .negative {
+            color: var(--negative);
+        }
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 16px 0;
+        }
+        .badge {
+            background: var(--accent-1);
+            color: var(--bg-card);
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 18px;
+            background: var(--bg-card);
+            padding: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            text-align: left;
+            padding: 14px 8px 8px 8px;
+            color: var(--accent-1);
+            font-weight: 600;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .flag-list {
+            list-style: none;
+        }
+        .flag-list li {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 20px;
+        }
+
+        /* mini table for peers & scenarios */
+        .peer-table {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            font-size: 0.85rem;
+            margin: 12px 0;
+            font-weight: 500;
+        }
+        .peer-table .header {
+            color: var(--accent-1);
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 5px;
+        }
+        .peer-table .cell {
+            padding: 6px 4px;
+        }
+        .peer-table .stylam-row {
+            background: var(--chip-bg);
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .scenario-grid .header {
+            font-weight: 700;
+            color: var(--accent-1);
+        }
+    </style>
+</head>
+<body class="dark">
+    <div class="dashboard">
+        <!-- top bar with updated CMP 2235 -->
+        <div class="top-bar">
+            <div class="title-section">
+                <h1>STYLAM INDUSTRIES</h1>
+                <div class="cmp"><i class="fas fa-chart-line" style="margin-right: 8px;"></i> CMP: ₹2,235 (Feb 2026)  |  TTM EPS: 82.93  |  PE: 27.0x</div>
+            </div>
+            <div class="theme-toggle" id="themeToggle">
+                <button class="active" data-theme="dark"><i class="fas fa-moon"></i> Dark</button>
+                <button data-theme="light"><i class="fas fa-sun"></i> Light</button>
+            </div>
+        </div>
+
+        <!-- key metrics cards -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-rupee-sign"></i> Q3 FY26 revenue</div>
+                <div class="metric-large">₹271 cr</div>
+                <div class="flex-between"><span class="metric-label">vs Q3 FY25: ₹254 cr</span> <span class="positive">+6.7%</span></div>
+                <hr>
+                <div><span class="chip">9M FY26 revenue: ₹846 cr</span> <span class="chip">FY25: ₹1025 cr</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-coins"></i> PAT (net profit)</div>
+                <div class="metric-large">₹46 cr</div>
+                <div class="flex-between"><span class="metric-label">vs Q3 FY25: ₹30 cr</span> <span class="positive">+53%</span></div>
+                <hr>
+                <div><span class="chip">9M FY26 PAT: ₹112 cr</span> <span class="chip">FY25 PAT: ₹122 cr</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-percent"></i> OPM / NPM</div>
+                <div class="metric-large">21% / 17%</div>
+                <div class="flex-between"><span>Op. profit ₹56 cr</span> <span class="positive">margin +300bp</span></div>
+                <hr>
+                <div><span class="chip">EBITDA margin 21%</span> <span class="chip">PAT margin 17%</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-cubes"></i> sheets sold (Q3)</div>
+                <div class="metric-large">3.14 Mn</div>
+                <div class="flex-between"><span>Domestic 1.09 Mn</span> <span>Export 2.04 Mn</span></div>
+                <hr>
+                <div><span class="chip">capacity util. 74%</span> <span class="chip">debt‑free</span></div>
+            </div>
+        </div>
+
+        <!-- chart + valuation -->
+        <div class="grid" style="grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-bar"></i> Quarterly sales & PAT (₹ cr) · last 5 quarters</div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="flex-between" style="margin-top: 10px;">
+                    <span class="chip">Dec'25 sales 271</span>
+                    <span class="chip">Dec'25 PAT 46</span>
+                    <span class="chip">EPS ₹27.14</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-balance-scale"></i> CMP analysis · ₹2,235</div>
+                <div style="margin-bottom: 16px;">
+                    <div class="flex-between"><span>TTM EPS (Dec'25)</span> <strong>₹82.93</strong></div>
+                    <div class="flex-between"><span>PE (TTM)</span> <strong>27.0x</strong></div>
+                    <div class="flex-between"><span>Est. FY26 EPS*</span> <strong>₹93.2</strong></div>
+                    <div class="flex-between"><span>Forward PE</span> <strong>24.0x</strong></div>
+                    <hr>
+                    <div class="flex-between"><span>Industry PE (laminate)</span> <strong>~39.3x</strong></div>
+                </div>
+                <div class="badge" style="background: var(--accent-1); width: fit-content;">VERDICT</div>
+                <p style="margin-top: 10px; font-weight: 500;">Attractive vs industry. Zero‑debt, high ROE justify premium. Next 3 months: <i class="fas fa-arrow-up"></i> positive on Q3 beat & new plant.</p>
+            </div>
+        </div>
+
+        <!-- quarterly snapshot table -->
+        <div class="card" style="padding: 16px; overflow-x: auto;">
+            <div class="card-header"><i class="fas fa-table"></i> Quarterly performance snapshot (standalone, ₹ cr, except EPS)</div>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Quarter</th><th>Sales</th><th>Op Profit</th><th>OPM%</th><th>Net Profit</th><th>EPS (₹)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Dec'25</td><td>271</td><td>56</td><td>21%</td><td>46</td><td>27.14</td></tr>
+                        <tr><td>Sep'25</td><td>292</td><td>57</td><td>19%</td><td>37</td><td>22.03</td></tr>
+                        <tr><td>Jun'25</td><td>283</td><td>53</td><td>19%</td><td>28</td><td>16.67</td></tr>
+                        <tr><td>Mar'25</td><td>265</td><td>43</td><td>16%</td><td>29</td><td>17.09</td></tr>
+                        <tr><td>Dec'24</td><td>255</td><td>46</td><td>18%</td><td>30</td><td>17.94</td></tr>
+                        <tr><td>Sep'24</td><td>263</td><td>54</td><td>21%</td><td>34</td><td>20.12</td></tr>
+                        <tr><td>Jun'24</td><td>243</td><td>42</td><td>17%</td><td>28</td><td>16.73</td></tr>
+                        <tr><td>Mar'24</td><td>240</td><td>48</td><td>20%</td><td>38</td><td>22.16</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- green/red + management -->
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-flag-checkered"></i> Green flags</div>
+                <ul class="flag-list">
+                    <li><i class="fas fa-check-circle" style="color: var(--positive);"></i> <strong>Debt‑free since FY25</strong> (finance cost negative: -₹7cr in Q3)</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--positive);"></i> Capacity expansion: new plant at Manak Tabra (third laminate unit) underway</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--positive);"></i> Contribution margin ~46% consistently; OPM expanded to 21%</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--positive);"></i> Global footprint: 80+ countries, Star Export House, NSF certified</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--positive);"></i> Pioneer in HPL cladding & acrylic solid surfaces (first in India)</li>
+                </ul>
+                <div class="card-header" style="margin-top: 16px;"><i class="fas fa-exclamation-triangle" style="color: var(--negative);"></i> Red flags / risks</div>
+                <ul class="flag-list">
+                    <li><i class="fas fa-circle-exclamation" style="color: var(--negative);"></i> Export exposure (~67% of sheets sold) – geopolitical / currency risk</li>
+                    <li><i class="fas fa-circle-exclamation" style="color: var(--negative);"></i> Raw material price volatility (chemicals, papers) may pressure margins</li>
+                    <li><i class="fas fa-circle-exclamation" style="color: var(--negative);"></i> Competitive decorative laminate industry with pricing pressure</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-bullhorn"></i> Management guidance & sincerity</div>
+                <p>“<i class="fas fa-quote-right"></i> Confident in achieving financial guidance – sustained momentum for growth.” The company has a <strong>34+ year legacy</strong>, transformed from a small laminates maker to a top‑3 Indian brand. Management’s sincerity reflected in:</p>
+                <ul style="margin: 12px 0 0 20px; color: var(--text-secondary);">
+                    <li>Zero‑debt achievement while investing in expansion.</li>
+                    <li>Consistent dividend/profitability (PAT CAGR ~20% over 3 years).</li>
+                    <li>World’s first hot‑coating press, design innovation focus.</li>
+                    <li>Strong partner network and 7 RDCs in India.</li>
+                </ul>
+                <hr>
+                <div><span class="badge">OUTLOOK NEXT 3 MONTHS</span></div>
+                <p style="margin-top: 12px;">🏭 New plant groundwork complete – will add capacity. Robust Q3 (21% OPM) and 74% utilization indicate operating leverage. Expect share price to remain <span class="positive">upward biased</span> on continued earnings delivery.</p>
+            </div>
+        </div>
+
+        <!-- COMPETITIVE EDGE & FUTURE PROSPECTS (5 years) -->
+        <div class="grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-trophy"></i> Competitive Edge & Future Prospects (5 years)</div>
+                <!-- peer comparison mini table -->
+                <div style="margin-bottom: 20px;">
+                    <div style="font-weight: 700; color: var(--accent-1); margin-bottom: 8px;">📊 Peer comparison (latest available)</div>
+                    <div class="peer-table">
+                        <div class="header">Company</div><div class="header">CMP (₹)</div><div class="header">Mar Cap (Cr)</div><div class="header">D/E</div><div class="header">P/E</div><div class="header">ROE %</div><div class="header">Sales gr%</div>
+                        <div class="cell">Century Ply</div><div class="cell">760.30</div><div class="cell">16,892</div><div class="cell">0.67</div><div class="cell">69.7</div><div class="cell">8.5</div><div class="cell">16.2</div>
+                        <div class="cell">Greenlam</div><div class="cell">247.00</div><div class="cell">6,302</div><div class="cell">1.03</div><div class="cell">346.9</div><div class="cell">6.1</div><div class="cell">14.3</div>
+                        <div class="cell stylam-row">Stylam</div><div class="cell stylam-row">2235</div><div class="cell stylam-row">3,797</div><div class="cell stylam-row">0.00</div><div class="cell stylam-row">27.0</div><div class="cell stylam-row">20.4</div><div class="cell stylam-row">11.2</div>
+                        <div class="cell">Greenply</div><div class="cell">230.40</div><div class="cell">2,877</div><div class="cell">0.64</div><div class="cell">38.7</div><div class="cell">12.0</div><div class="cell">7.1</div>
+                        <div class="cell">Greenpanel</div><div class="cell">215.00</div><div class="cell">2,636</div><div class="cell">0.30</div><div class="cell">—</div><div class="cell">5.3</div><div class="cell">3.9</div>
+                        <div class="cell">Rushil</div><div class="cell">19.25</div><div class="cell">565</div><div class="cell">0.44</div><div class="cell">61.6</div><div class="cell">8.0</div><div class="cell">-4.6</div>
+                        <div class="cell">Archidply</div><div class="cell">86.00</div><div class="cell">171</div><div class="cell">1.78</div><div class="cell">31.1</div><div class="cell">-6.9</div><div class="cell">26.8</div>
+                    </div>
+                    <div style="font-size:0.8rem; margin-top: 5px; color: var(--text-secondary);">*Greenpanel P/E not shown due to negative EPS. Industry PE 39.3</div>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div>
+                        <div class="card-header" style="margin-bottom: 6px;">🚀 Stylam's competitive edge</div>
+                        <ul class="flag-list" style="font-size:0.95rem;">
+                            <li><i class="fas fa-bolt" style="color: var(--accent-1);"></i> <strong>Zero debt</strong> – only player with 0 D/E, strongest balance sheet.</li>
+                            <li><i class="fas fa-bolt" style="color: var(--accent-1);"></i> <strong>Highest ROE 20.4%</strong> vs peers (Century 8.5%, Greenlam 6.1%).</li>
+                            <li><i class="fas fa-bolt" style="color: var(--accent-1);"></i> <strong>Lowest P/E (27x)</strong> among profitable peers – valuation gap vs industry (39x).</li>
+                            <li><i class="fas fa-bolt" style="color: var(--accent-1);"></i> Niche leadership: acrylic solid surfaces, HPL cladding, large-format laminates.</li>
+                            <li><i class="fas fa-bolt" style="color: var(--accent-1);"></i> Export-oriented (67% sales) with global recognition (NSF, Star Export).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="card-header" style="margin-bottom: 6px;">🔮 Future Prospects 5 years</div>
+                        <ul class="flag-list" style="font-size:0.95rem;">
+                            <li><i class="fas fa-building" style="color: var(--accent-1);"></i> New laminate plant coming (Manak Tabra) to boost capacity by ~25%.</li>
+                            <li><i class="fas fa-building" style="color: var(--accent-1);"></i> Operating leverage from 74% utilization → margin expansion potential.</li>
+                            <li><i class="fas fa-building" style="color: var(--accent-1);"></i> Product innovation (digital printing, anti-fingerprint) keeps premium positioning.</li>
+                            <li><i class="fas fa-building" style="color: var(--accent-1);"></i> Deepening domestic distribution (7 RDCs) while expanding in US/EU.</li>
+                            <li><i class="fas fa-building" style="color: var(--accent-1);"></i> Vision 2030: “first choice in industry” – likely to be among top 2 laminate players by profitability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: 2030 PRICE TARGETS & CAGR OUTLOOK (FROM ₹2,235) -->
+        <div class="grid" style="grid-template-columns: 1fr;">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-line"></i> 📈 Price Target & CAGR Outlook 2030 (from ₹2,235)</div>
+                <p style="margin-bottom: 10px;">At CMP ₹2,235 (Feb 2026), targets remain feasible but temper expectations—bull case now requires ~25-28% CAGR (vs 30% from ₹2k), still aggressive but aided by recent price strength. Base case most likely.</p>
+                
+                <div style="font-weight: 700; color: var(--accent-1); margin: 15px 0 5px;">Updated Projections (From ₹2,235)</div>
+                <div class="scenario-grid" style="grid-template-columns: repeat(5, 1fr);">
+                    <div class="header">Scenario</div><div class="header">Price 2030</div><div class="header">Req. CAGR</div><div class="header">Probability</div><div class="header">Key Assumptions</div>
+                    <div class="positive">Base</div><div>₹6,000-8,000</div><div>16-22%</div><div>High (70%)</div><div>New plant FY27+ ramps to 75% util; 12-15% sector growth; P/E 30-35x</div>
+                    <div class="positive">Bull</div><div>₹12,000-18,000</div><div>28-35%</div><div>Medium (25%)</div><div>Exports >75%, margins 18-20%, P/E 45x on AI/interiors boom</div>
+                    <div style="color: var(--negative);">Bear</div><div>₹3,500-4,500</div><div>7-12%</div><div>Low (5%)</div><div>Input inflation 15%+, realty pause, competition erodes share</div>
+                </div>
+
+                <hr>
+                <div><span class="badge" style="background: var(--accent-1);">RE‑EVALUATION RATIONALE</span></div>
+                <p style="margin-top: 8px;"><strong>Lower Hurdle:</strong> From ₹2,235 (up ~15% YTD), base hits ₹7k with FY26-30 earnings CAGR 20% (management guidance: ₹700Cr rev FY27).</p>
+                <p><strong>Supports Feasibility:</strong> Q3 FY26: Revenue +25% YoY; debt/equity 0.1x. Capacity: ₹320Cr capex online Mar26 → ₹1,000Cr+ top-line. Valn: FY26 fwd P/E ~28x (peers 30-40x); ROE 22% justifies premium. Risk-Adjusted: 3-4x return realistic (to ₹7k) by 2030 if realty/home improvement sustains (India housing shortage 20M units).</p>
+
+                <hr>
+                <div class="flex-between" style="flex-wrap: wrap;">
+                    <span class="badge" style="background: var(--positive);">ACTION</span>
+                    <span><strong>Accumulate on dips <₹2,100; trail stops at 20% gains. Monitor Mar26 Q4 for plant utilization >50%. Strong pick vs peers (e.g., Greenply P/E 35x, slower growth).</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- global presence & awards -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px,1fr));">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-globe"></i> Global footprint</div>
+                <p>Export to <strong>80+ countries</strong> including USA, Canada, Germany, UAE, Australia, Japan. Recognised as Star Export House by Govt. of India.</p>
+                <div class="chip">Europe · Americas · Middle East · Asia</div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-award"></i> Certifications</div>
+                <ul style="margin-left: 18px;">
+                    <li>NSF International (USA) for Solid Acrylic Surfaces</li>
+                    <li>ISO 9001, GreenGuard, FSC certified</li>
+                    <li>Plastics Export Promotion Council award</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-building"></i> Manufacturing</div>
+                <ul style="margin-left: 18px;">
+                    <li>80 acre facility, 16 Mn sheets annual capacity</li>
+                    <li>World’s first hot‑coating press (PU+Lacquer)</li>
+                    <li>Acrylic solid surface pioneer in India</li>
+                    <li>New plant coming (Manak Tabra) – larger sizes up to 4320x1900mm</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="footer-note">
+            <i class="fas fa-file-pdf"></i> Based on Stylam Industries investor presentation Q3 FY26 & peer data. CMP ₹2,235 as of Feb 2026. Analysis for educational purpose.
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // chart
+            const labels = ['Sep24', 'Dec24', 'Mar25', 'Jun25', 'Sep25', 'Dec25'];
+            const salesLast6 = [263, 255, 265, 283, 292, 271];
+            const patLast6 = [34, 30, 29, 28, 37, 46];
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Sales (₹ cr)', data: salesLast6, backgroundColor: '#e3b348', borderRadius: 6, yAxisID: 'y' },
+                        { label: 'PAT (₹ cr)', data: patLast6, backgroundColor: '#4a6b8c', borderRadius: 6, yAxisID: 'y1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(128,128,128,0.1)' } },
+                        y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false } }
+                    }
+                }
+            });
+
+            // theme toggle
+            const toggleBtns = document.querySelectorAll('#themeToggle button');
+            const body = document.body;
+
+            function setTheme(theme) {
+                body.className = theme;
+                toggleBtns.forEach(btn => {
+                    const btnTheme = btn.getAttribute('data-theme');
+                    btn.classList.toggle('active', btnTheme === theme);
+                });
+            }
+            toggleBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    setTheme(e.currentTarget.getAttribute('data-theme'));
+                });
+            });
+            setTheme('dark');
+        })();
+    </script>
+</body>
+</html>
